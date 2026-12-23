@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AİİT-Sİ | Yeni İlaç ve Hatırlatma Tanımlama</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Üst Bilgi Çubuğu -->
+  <header class="ust-cubuk">
+    <div class="kapsayici ust-cubuk-icerik">
+      <div>
+        <span class="marka-kod">AİİT-Sİ</span>
+        <span class="marka-alt">Yeni İlaç ve Hatırlatma Tanımlama</span>
+      </div>
+      <a href="index.html" class="btn-geri">&lt; Panele Dön</a>
+    </div>
+  </header>
+
+  <!-- Form İçeriği -->
+  <main class="kapsayici">
+    <section class="panel-ust">
+      <div>
+        <h1>Yeni İlaç ve Hatırlatma Tanımlama</h1>
+        <p class="hasta-bilgi">
+          <strong>Hasta:</strong> Ahmet Yılmaz (74) | <strong>İstasyon:</strong> AİİT-01
+        </p>
+      </div>
+    </section>
+
+    <hr class="altin-ayirici">
+
+    <form class="form-karti" action="index.html">
+      <!-- İlaç Adı -->
+      <div class="form-grup">
+        <label for="ilac-adi" class="form-etiket">İlaç Adı ve Dozu:</label>
+        <input type="text" id="ilac-adi" class="form-girdi" value="Coraspin 100 mg" required>
+      </div>
+
+      <!-- İstasyon Bölmesi Seçimi -->
+      <div class="form-grup">
+        <label for="bolme-secim" class="form-etiket">İstasyon Bölmesi Seçimi:</label>
+        <select id="bolme-secim" class="form-girdi">
+          <option value="1" selected>Bölme 1 (Sol — Yeşil LED)</option>
+          <option value="2">Bölme 2 (Orta — Sarı LED)</option>
+          <option value="3">Bölme 3 (Sağ — Mavi LED)</option>
+        </select>
+      </div>
+
+      <!-- Saat Seçici ve Aç/Tok Durumu -->
+      <div class="form-satir form-grup">
+        <div>
+          <label for="hatirlatma-saati" class="form-etiket">Hatırlatma Saati:</label>
+          <input type="time" id="hatirlatma-saati" class="form-girdi" value="09:00" required>
+        </div>
+
+        <div>
+          <span class="form-etiket">Kullanım Durumu (Tok / Aç):</span>
+          <div class="radyo-grup">
+            <label class="radyo-kutu">
+              <input type="radio" name="kullanim_durumu" value="tok" checked>
+              Tok Karnına
+            </label>
+            <label class="radyo-kutu">
+              <input type="radio" name="kullanim_durumu" value="ac">
+              Aç Karnına
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Türkçe Sesli Uyarı Metni -->
+      <div class="form-grup">
+        <label for="sesli-metin" class="form-etiket">Sesli Mesaj Metni (Türkçe Uyarı Anonsu):</label>
+        <textarea id="sesli-metin" class="form-girdi" rows="3">Günaydın, saat 9. Yeşil ışıklı bölmedeki kalp ilacınızı kahvaltıdan sonra 1 adet tok karnına alınız.</textarea>
+      </div>
+
+      <!-- Kalibrasyon ve Kaydet Butonları -->
+      <div class="form-aksiyonlar">
+        <button type="button" class="btn-dara">Sensör Darasını Sıfırla</button>
+        <button type="submit" class="btn-kaydet">Kaydet ve Cihaza Gönder</button>
+      </div>
+    </form>
+  </main>
+ <script src="app.js"></script>
+</body> 
+</body>
+</html>
