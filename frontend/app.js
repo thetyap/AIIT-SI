@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const OLAY_ANAHTARI = "aiit_si_hasta_olaylari";
 
   // =========================================================================
-  // 1. YENİ İLAÇ EKLEME SAYFASI (yeni-ilac.html)
+  // 1. YENİ İLAÇ EKLEME SAYFASI (yeni-ilac.html) — OCR TASLAK & İNSAN ONAYI
   // =========================================================================
   const ilacFormu = document.querySelector(".form-karti");
   const daraButonu = document.querySelector(".btn-dara");
@@ -16,6 +16,69 @@ document.addEventListener("DOMContentLoaded", function () {
     mesajKutusu.style.fontWeight = "700";
     ilacFormu.appendChild(mesajKutusu);
 
+    // OCR Demo Elemanları
+    const ocrDosyaGirdi = document.getElementById("ocr-dosya");
+    const btnOcrTara = document.getElementById("btn-ocr-tara");
+    const ocrSonucKutusu = document.getElementById("ocr-sonuc-kutusu");
+    const ocrGuvenRozet = document.getElementById("ocr-guven-rozet");
+    const ocrTaslakMetin = document.getElementById("ocr-taslak-metin");
+    const btnTaslakAktar = document.getElementById("btn-taslak-aktar");
+
+    const ilacAdiGirdi = document.getElementById("ilac-adi");
+    const saatGirdi = document.getElementById("hatirlatma-saati");
+    const sesliMetinGirdi = document.getElementById("sesli-metin");
+    const insanOnayiKutusu = document.getElementById("insan-onayi");
+
+    let sonOcrTaslak = "";
+
+    // OCR Demo Taraması (Otomatik kaydetmez, yalnızca taslak üretir — FR-05)
+    if (btnOcrTara && ocrSonucKutusu) {
+      const ornekTaslaklar = [
+        { ad: "Beloc Zok 50 mg", guven: "%94" },
+        { ad: "Glifor 1000 mg", guven: "%91" },
+        { ad: "Ecopirin 100 mg", guven: "%96" }
+      ];
+      let demoIndeks = 0;
+
+      btnOcrTara.addEventListener("click", function () {
+        const seciliDosya = ocrDosyaGirdi && ocrDosyaGirdi.files && ocrDosyaGirdi.files[0];
+        const secilen = ornekTaslaklar[demoIndeks % ornekTaslaklar.length];
+        demoIndeks += 1;
+
+        sonOcrTaslak = secilen.ad;
+        ocrGuvenRozet.textContent = "Güven: " + secilen.guven;
+        ocrTaslakMetin.textContent = seciliDosya
+          ? 'Seçilen görsel ("' + seciliDosya.name + '") → Okunan Taslak: ' + sonOcrTaslak
+          : "Demo Ambalaj Taraması → Okunan Taslak: " + sonOcrTaslak;
+
+        ocrSonucKutusu.hidden = false;
+      });
+    }
+
+    // Taslağı İlaç Adı Alanına Aktar (İnsan onayını sıfırlar ki kullanıcı tekrar kontrol etsin)
+    if (btnTaslakAktar && ilacAdiGirdi) {
+      btnTaslakAktar.addEventListener("click", function () {
+        if (!sonOcrTaslak) return;
+        ilacAdiGirdi.value = sonOcrTaslak;
+        ilacAdiGirdi.classList.remove("girdi-hatali");
+        const hataIlac = document.getElementById("hata-ilac-adi");
+        if (hataIlac) hataIlac.textContent = "";
+
+        if (insanOnayiKutusu) {
+          insanOnayiKutusu.checked = false;
+        }
+
+        mesajKutusu.style.padding = "0.85rem 1rem";
+        mesajKutusu.style.borderRadius = "8px";
+        mesajKutusu.style.backgroundColor = "#F0F9FF";
+        mesajKutusu.style.border = "2px solid #00829B";
+        mesajKutusu.style.color = "#003366";
+        mesajKutusu.textContent =
+          "ℹ OCR taslağı forma aktarıldı. Kaydetmeden önce bilgileri kontrol edip İnsan Onayı kutusunu işaretleyin.";
+      });
+    }
+
+    // Sensör Darasını Sıfırla butonu
     if (daraButonu) {
       daraButonu.addEventListener("click", function () {
         mesajKutusu.style.padding = "0.85rem 1rem";
@@ -27,12 +90,83 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
 
+    // Alan bazlı hata temizleme yardımcı fonksiyonu
+    function hatalariTemizle() {
+      const hataAlanlari = [
+        "hata-ilac-adi",
+        "hata-saat",
+        "hata-sesli-metin",
+        "hata-insan-onayi"
+      ];
+      hataAlanlari.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = "";
+      });
+      [ilacAdiGirdi, saatGirdi, sesliMetinGirdi].forEach(function (girdi) {
+        if (girdi) girdi.classList.remove("girdi-hatali");
+      });
+    }
+
+    // Form gönderme ve doğrulama
     ilacFormu.addEventListener("submit", function (olay) {
       olay.preventDefault();
+      hatalariTemizle();
 
-      const ilacAdi = document.getElementById("ilac-adi").value.trim();
+      const ilacAdi = ilacAdiGirdi ? ilacAdiGirdi.value.trim() : "";
       const bolmeNo = document.getElementById("bolme-secim").value;
-      const saat = document.getElementById("hatirlatma-saati").value;
+      const saat = saatGirdi ? saatGirdi.value.trim() : "";
+      const sesliMetin = sesliMetinGirdi ? sesliMetinGirdi.value.trim() : "";
+      const onaylandiMi = insanOnayiKutusu ? insanOnayiKutusu.checked : true;
+
+      let ilkHataliEleman = null;
+
+      if (ilacAdi.length < 2) {
+        const hataEl = document.getElementById("hata-ilac-adi");
+        if (hataEl) hataEl.textContent = "⚠ Lütfen geçerli bir ilaç adı ve dozu girin.";
+        if (ilacAdiGirdi) {
+          ilacAdiGirdi.classList.add("girdi-hatali");
+          ilkHataliEleman = ilkHataliEleman || ilacAdiGirdi;
+        }
+      }
+
+      if (!saat) {
+        const hataEl = document.getElementById("hata-saat");
+        if (hataEl) hataEl.textContent = "⚠ Lütfen hatırlatma saatini seçin.";
+        if (saatGirdi) {
+          saatGirdi.classList.add("girdi-hatali");
+          ilkHataliEleman = ilkHataliEleman || saatGirdi;
+        }
+      }
+
+      if (sesliMetin.length < 5) {
+        const hataEl = document.getElementById("hata-sesli-metin");
+        if (hataEl) hataEl.textContent = "⚠ Lütfen hastaya okunacak Türkçe uyarı metnini yazın.";
+        if (sesliMetinGirdi) {
+          sesliMetinGirdi.classList.add("girdi-hatali");
+          ilkHataliEleman = ilkHataliEleman || sesliMetinGirdi;
+        }
+      }
+
+      if (!onaylandiMi) {
+        const hataEl = document.getElementById("hata-insan-onayi");
+        if (hataEl) {
+          hataEl.textContent =
+            "⚠ Kayıt oluşturmak için bilgileri kontrol ettiğinizi belirten İnsan Onayı kutusunu işaretlemelisiniz.";
+        }
+        ilkHataliEleman = ilkHataliEleman || insanOnayiKutusu;
+      }
+
+      if (ilkHataliEleman) {
+        mesajKutusu.style.padding = "0.85rem 1rem";
+        mesajKutusu.style.borderRadius = "8px";
+        mesajKutusu.style.backgroundColor = "#FEF2F2";
+        mesajKutusu.style.border = "2px solid #B91C1C";
+        mesajKutusu.style.color = "#991B1B";
+        mesajKutusu.textContent = "✖ Lütfen kırmızı ile işaretlenen eksik alanları tamamlayın.";
+        ilkHataliEleman.focus();
+        return;
+      }
+
       const durumSecili = document.querySelector('input[name="kullanim_durumu"]:checked');
       const durumMetni = durumSecili && durumSecili.value === "ac" ? "Aç" : "Tok";
 
@@ -47,7 +181,8 @@ document.addEventListener("DOMContentLoaded", function () {
         bolmeNo: bolmeNo,
         saat: saat,
         vakit: vakit,
-        durum: durumMetni
+        durum: durumMetni,
+        insanOnayi: true
       };
 
       const mevcutListe = JSON.parse(localStorage.getItem(DEPO_ANAHTARI) || "[]");
@@ -59,7 +194,7 @@ document.addEventListener("DOMContentLoaded", function () {
       mesajKutusu.style.backgroundColor = "#ECFDF5";
       mesajKutusu.style.border = "2px solid #15803D";
       mesajKutusu.style.color = "#14532D";
-      mesajKutusu.textContent = "✔ İlaç planı kaydedildi ve istasyona gönderildi! Panele dönülüyor...";
+      mesajKutusu.textContent = "✔ İnsan onaylı ilaç planı kaydedildi ve istasyona gönderildi! Panele dönülüyor...";
 
       setTimeout(function () {
         window.location.href = "index.html";
@@ -77,7 +212,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const erteleButonu = document.getElementById("btn-ertele");
 
   if (canliSaat && canliTarih) {
-    // Canlı saat ve tarih güncellemesi
     function saatiGuncelle() {
       const simdi = new Date();
       canliSaat.textContent = simdi.toLocaleTimeString("tr-TR", {
@@ -95,7 +229,6 @@ document.addEventListener("DOMContentLoaded", function () {
     saatiGuncelle();
     setInterval(saatiGuncelle, 1000);
 
-    // Türkçe sesli okuma yardımcı fonksiyonu
     function sesliOku(metin) {
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
@@ -112,7 +245,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const baslik = document.getElementById("hatirlatma-baslik");
     const durumMesaj = document.getElementById("hasta-durum-mesaj");
 
-    // Sesli Hatırlatmayı Dinle butonu
     if (sesButonu) {
       sesButonu.addEventListener("click", function () {
         const anonsMetni =
@@ -123,7 +255,6 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
 
-    // Hasta beyanını (user) localStorage'a ayrı olay olarak kaydet
     function hastaOlayiKaydet(beyan) {
       const simdi = new Date();
       const saatStr = simdi.toLocaleTimeString("tr-TR", {
@@ -141,7 +272,6 @@ document.addEventListener("DOMContentLoaded", function () {
       localStorage.setItem(OLAY_ANAHTARI, JSON.stringify(olaylar));
     }
 
-    // İLACI ALDIM butonu
     if (aldimButonu) {
       aldimButonu.addEventListener("click", function () {
         hastaOlayiKaydet("ALINDI");
@@ -161,7 +291,6 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
 
-    // 15 DK ERTELE butonu
     if (erteleButonu) {
       erteleButonu.addEventListener("click", function () {
         hastaOlayiKaydet("15_DK_ERTELENDI");
@@ -186,7 +315,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const tabloGovde = document.querySelector(".kayit-tablosu tbody");
 
   if (kartIzgara && tabloGovde) {
-    // A) Yeni eklenen ilaçları göster
     const kayitliIlaclar = JSON.parse(localStorage.getItem(DEPO_ANAHTARI) || "[]");
 
     kayitliIlaclar.forEach(function (item) {
@@ -251,7 +379,6 @@ document.addEventListener("DOMContentLoaded", function () {
       tabloGovde.insertBefore(satir, tabloGovde.firstChild);
     });
 
-    // B) Hasta istasyonundan gelen onay/erteleme beyanlarını göster
     const hastaOlaylari = JSON.parse(localStorage.getItem(OLAY_ANAHTARI) || "[]");
     const ogleKart = document.querySelector(".kart-bekleniyor");
 
@@ -282,7 +409,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
       tabloGovde.insertBefore(satir, tabloGovde.firstChild);
 
-      // Hasta "İLACI ALDIM" dediyse Öğle kartını yeşile çevir
       if (alindiMi && ogleKart) {
         ogleKart.classList.remove("kart-bekleniyor");
         ogleKart.classList.add("kart-alindi");

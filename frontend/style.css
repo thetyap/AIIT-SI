@@ -558,3 +558,145 @@ h1 {
   font-weight: 800;
   min-height: 1.5rem;
 }
+/* 7. Adım: OCR Taslak Alanı, İnsan Onayı ve Hata Stilleri (yeni-ilac.html) */
+.ocr-kutu {
+  background-color: #F0F9FF;
+  border: 2px dashed var(--turkuaz-vurgu);
+  border-radius: 10px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.ocr-baslik {
+  margin: 0 0 0.45rem 0;
+  font-size: 1.15rem;
+  color: var(--lacivert-ana);
+}
+
+.ocr-aciklama {
+  margin: 0 0 1rem 0;
+  font-size: 0.95rem;
+  color: var(--metin-ikincil);
+}
+
+.ocr-kontroller {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.ocr-dosya-girdi {
+  flex: 1 1 240px;
+  font-size: 0.95rem;
+  padding: 0.5rem;
+  background-color: #FFFFFF;
+  border: 2px solid #94A3B8;
+  border-radius: 8px;
+}
+
+.btn-ocr {
+  min-height: 48px;
+  padding: 0.65rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  background-color: var(--lacivert-ana);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-ocr:hover {
+  background-color: #002244;
+}
+
+.ocr-sonuc {
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: #FFFFFF;
+  border: 2px solid var(--altin-ayirici);
+  border-radius: 8px;
+}
+
+.ocr-sonuc-ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--lacivert-ana);
+}
+
+.ocr-guven {
+  font-size: 0.85rem;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  background-color: #ECFDF5;
+  color: #14532D;
+  border: 1px solid #15803D;
+}
+
+.ocr-taslak-metin {
+  margin: 0 0 0.85rem 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--metin-ana);
+}
+
+.btn-taslak-aktar {
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  background-color: var(--turkuaz-vurgu);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-taslak-aktar:hover {
+  background-color: var(--turkuaz-koyu);
+}
+
+.onay-kutusu {
+  background-color: #FFFBEB;
+  border: 2px solid var(--altin-ayirici);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.25rem;
+}
+
+.onay-etiket {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--metin-ana);
+}
+
+.onay-etiket input {
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: #15803D;
+}
+
+.hata-mesaj {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #B91C1C;
+  min-height: 1.2rem;
+}
+
+.girdi-hatali {
+  border-color: #B91C1C !important;
+  background-color: #FEF2F2 !important;
+}

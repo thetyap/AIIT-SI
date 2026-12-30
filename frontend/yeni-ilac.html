@@ -31,11 +31,37 @@
 
     <hr class="altin-ayirici">
 
-    <form class="form-karti" action="index.html">
+    <form class="form-karti" action="index.html" novalidate>
+      <!-- OCR İlaç Ambalajı Taslak Tarama (FR-05) -->
+      <section class="ocr-kutu" aria-labelledby="ocr-baslik">
+        <h2 id="ocr-baslik" class="ocr-baslik">📷 İlaç Kutusu Etiket Okuma (OCR Taslak)</h2>
+        <p class="ocr-aciklama">
+          İlaç ambalajının fotoğrafını yükleyin veya demo taramayı çalıştırın. OCR yalnızca <strong>taslak</strong> üretir; insan onayı olmadan kayıt yapılmaz.
+        </p>
+
+        <div class="ocr-kontroller">
+          <input type="file" id="ocr-dosya" class="ocr-dosya-girdi" accept="image/*" aria-label="İlaç kutusu fotoğrafı seçin">
+          <button type="button" id="btn-ocr-tara" class="btn-ocr">🔍 Etiketi Tara (OCR Demo)</button>
+        </div>
+
+        <!-- OCR Çıktı Kutusu (Başlangıçta gizli) -->
+        <div id="ocr-sonuc-kutusu" class="ocr-sonuc" hidden aria-live="polite">
+          <div class="ocr-sonuc-ust">
+            <strong>OCR Taslak Çıktısı:</strong>
+            <span id="ocr-guven-rozet" class="ocr-guven">Güven: %94</span>
+          </div>
+          <p id="ocr-taslak-metin" class="ocr-taslak-metin"></p>
+          <button type="button" id="btn-taslak-aktar" class="btn-taslak-aktar">
+            ⬇ Taslağı İlaç Adı Alanına Aktar
+          </button>
+        </div>
+      </section>
+
       <!-- İlaç Adı -->
       <div class="form-grup">
         <label for="ilac-adi" class="form-etiket">İlaç Adı ve Dozu:</label>
-        <input type="text" id="ilac-adi" class="form-girdi" value="Coraspin 100 mg" required>
+        <input type="text" id="ilac-adi" class="form-girdi" value="Coraspin 100 mg" aria-describedby="hata-ilac-adi" required>
+        <span id="hata-ilac-adi" class="hata-mesaj" role="alert"></span>
       </div>
 
       <!-- İstasyon Bölmesi Seçimi -->
@@ -52,7 +78,8 @@
       <div class="form-satir form-grup">
         <div>
           <label for="hatirlatma-saati" class="form-etiket">Hatırlatma Saati:</label>
-          <input type="time" id="hatirlatma-saati" class="form-girdi" value="09:00" required>
+          <input type="time" id="hatirlatma-saati" class="form-girdi" value="09:00" aria-describedby="hata-saat" required>
+          <span id="hata-saat" class="hata-mesaj" role="alert"></span>
         </div>
 
         <div>
@@ -73,7 +100,19 @@
       <!-- Türkçe Sesli Uyarı Metni -->
       <div class="form-grup">
         <label for="sesli-metin" class="form-etiket">Sesli Mesaj Metni (Türkçe Uyarı Anonsu):</label>
-        <textarea id="sesli-metin" class="form-girdi" rows="3">Günaydın, saat 9. Yeşil ışıklı bölmedeki kalp ilacınızı kahvaltıdan sonra 1 adet tok karnına alınız.</textarea>
+        <textarea id="sesli-metin" class="form-girdi" rows="3" aria-describedby="hata-sesli-metin">Günaydın, saat 9. Yeşil ışıklı bölmedeki kalp ilacınızı kahvaltıdan sonra 1 adet tok karnına alınız.</textarea>
+        <span id="hata-sesli-metin" class="hata-mesaj" role="alert"></span>
+      </div>
+
+      <!-- Zorunlu İnsan Onayı (FR-05) -->
+      <div class="onay-kutusu">
+        <label class="onay-etiket">
+          <input type="checkbox" id="insan-onayi" aria-describedby="hata-insan-onayi">
+          <span>
+            <strong>İnsan Onayı (Zorunlu):</strong> İlaç adı, doz, saat ve kullanım bilgilerini (varsa OCR taslağını) kontrol ettim; doğruluğunu onaylıyorum.
+          </span>
+        </label>
+        <span id="hata-insan-onayi" class="hata-mesaj" role="alert"></span>
       </div>
 
       <!-- Kalibrasyon ve Kaydet Butonları -->
@@ -83,6 +122,7 @@
       </div>
     </form>
   </main>
- <script src="app.js"></script>
-</body> 
+
+  <script src="app.js"></script>
+</body>
 </html>
