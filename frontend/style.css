@@ -1,0 +1,389 @@
+:root {
+  --lacivert-ana: #003366;
+  --turkuaz-vurgu: #00829B;
+  --turkuaz-koyu: #006478;
+  --altin-ayirici: #C59B27;
+  --arka-plan: #F8FAFC;
+  --yuzey-beyaz: #FFFFFF;
+  --metin-ana: #111827;
+  --metin-ikincil: #374151;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--metin-ana);
+  background-color: var(--arka-plan);
+}
+
+:focus-visible {
+  outline: 3px solid var(--altin-ayirici);
+  outline-offset: 3px;
+}
+
+.kapsayici {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Lacivert Üst Çubuk */
+.ust-cubuk {
+  background-color: var(--lacivert-ana);
+  color: #FFFFFF;
+  padding: 1rem 0;
+}
+
+.ust-cubuk-icerik {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.marka-kod {
+  font-size: 1.25rem;
+  font-weight: 800;
+  display: block;
+}
+
+.marka-alt {
+  font-size: 0.9rem;
+  color: #E2E8F0;
+}
+
+.baglanti-durumu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.14);
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.durum-nokta {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #4ADE80;
+}
+
+/* Sayfa Başlığı ve Buton Alanı */
+.panel-ust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+h1 {
+  margin: 0 0 0.35rem 0;
+  font-size: 1.65rem;
+  color: var(--lacivert-ana);
+}
+
+.hasta-bilgi {
+  margin: 0;
+  color: var(--metin-ikincil);
+  font-size: 1rem;
+}
+
+.btn-birincil {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.7rem 1.35rem;
+  background-color: var(--turkuaz-vurgu);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.btn-birincil:hover {
+  background-color: var(--turkuaz-koyu);
+}
+
+.altin-ayirici {
+  border: 0;
+  height: 3px;
+  background-color: var(--altin-ayirici);
+  margin: 1.25rem 0 1.75rem 0;
+}/* 3. Adım: İlaç Uyum Özeti Kartları */
+.bolum {
+  margin-bottom: 2.25rem;
+}
+
+.bolum-baslik {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--lacivert-ana);
+  margin: 0 0 1rem 0;
+  letter-spacing: 0.3px;
+}
+
+.kart-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.ilac-kart {
+  border-radius: 10px;
+  border: 2px solid #CBD5E1;
+  padding: 1.25rem;
+  background-color: var(--yuzey-beyaz);
+}
+
+.kart-ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.vakit {
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.rozet {
+  font-size: 0.85rem;
+  font-weight: 800;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  color: #FFFFFF;
+}
+
+.bolme-baslik {
+  margin: 0 0 0.35rem 0;
+  font-size: 1.25rem;
+  color: var(--metin-ana);
+}
+
+.ilac-detay {
+  margin: 0 0 0.85rem 0;
+  color: var(--metin-ikincil);
+}
+
+.kart-alt-bilgi {
+  margin: 0;
+  font-size: 0.95rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Kart Durum Renkleri (Yüksek Kontrast) */
+.kart-alindi {
+  background-color: #ECFDF5;
+  border-color: #15803D;
+}
+.kart-alindi .vakit,
+.kart-alindi .kart-alt-bilgi {
+  color: #14532D;
+}
+.rozet-alindi {
+  background-color: #15803D;
+}
+
+.kart-bekleniyor {
+  background-color: #FFFBEB;
+  border-color: #B45309;
+}
+.kart-bekleniyor .vakit,
+.kart-bekleniyor .kart-alt-bilgi {
+  color: #78350F;
+}
+.rozet-bekleniyor {
+  background-color: #B45309;
+}
+
+.kart-planli {
+  background-color: #EFF6FF;
+  border-color: #1D4ED8;
+}
+.kart-planli .vakit,
+.kart-planli .kart-alt-bilgi {
+  color: #1E3A8A;
+}
+.rozet-planli {
+  background-color: #1D4ED8;
+}/* 4. Adım: Sensör Ağırlık Değişim Kayıtları Tablosu */
+.tablo-sarici {
+  overflow-x: auto;
+  background-color: var(--yuzey-beyaz);
+  border: 2px solid #CBD5E1;
+  border-radius: 10px;
+}
+
+.kayit-tablosu {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.kayit-tablosu th {
+  background-color: #EEF2F6;
+  color: var(--lacivert-ana);
+  font-weight: 800;
+  padding: 0.9rem 1rem;
+  border-bottom: 2px solid #CBD5E1;
+}
+
+.kayit-tablosu td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #CBD5E1;
+  vertical-align: middle;
+}
+
+.kayit-tablosu tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.fark-negatif {
+  font-weight: 700;
+  color: #14532D;
+}
+
+.durum-metin {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.durum-basarili {
+  color: #14532D;
+}
+
+.durum-uyari {
+  color: #78350F;
+}
+
+.etik-bilgi {
+  margin-top: 0.85rem;
+  font-size: 0.92rem;
+  color: var(--metin-ikincil);
+}/* 5. Adım: Yeni İlaç Tanımlama Formu Stilleri */
+.btn-geri {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.45rem 0.9rem;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 6px;
+}
+
+.btn-geri:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.form-karti {
+  background-color: var(--yuzey-beyaz);
+  border: 2px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 1.75rem;
+  max-width: 760px;
+}
+
+.form-grup {
+  margin-bottom: 1.35rem;
+}
+
+.form-etiket {
+  display: block;
+  font-weight: 800;
+  color: var(--lacivert-ana);
+  margin-bottom: 0.45rem;
+}
+
+.form-girdi {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.9rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--metin-ana);
+  background-color: #FFFFFF;
+  border: 2px solid #94A3B8;
+  border-radius: 8px;
+}
+
+.form-satir {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.radyo-grup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.radyo-kutu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--turkuaz-vurgu);
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  background-color: #F0F9FF;
+}
+
+.radyo-kutu input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--turkuaz-vurgu);
+}
+
+.form-aksiyonlar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #CBD5E1;
+}
+
+.btn-dara {
+  min-height: 50px;
+  padding: 0.75rem 1.35rem;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #78350F;
+  background-color: #FFFBEB;
+  border: 2px solid var(--altin-ayirici);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-kaydet {
+  min-height: 50px;
+  padding: 0.75rem 1.65rem;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  background-color: #15803D;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-kaydet:hover {
+  background-color: #166534;
+}

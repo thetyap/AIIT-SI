@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AİİT-Sİ | Hasta Yakını Ana Kontrol Paneli</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Üst Bilgi Çubuğu -->
+  <header class="ust-cubuk">
+    <div class="kapsayici ust-cubuk-icerik">
+      <div>
+        <span class="marka-kod">AİİT-Sİ</span>
+        <span class="marka-alt">Akıllı İlaç Takip ve Sesli Hatırlatma İstasyonu</span>
+      </div>
+      <div class="baglanti-durumu">
+        <span class="durum-nokta"></span>
+        <span>ESP32: <strong>Bağlı</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ana İçerik -->
+  <main class="kapsayici">
+    <section class="panel-ust">
+      <div>
+        <h1>Hasta Yakını Ana Kontrol Paneli</h1>
+        <p class="hasta-bilgi">
+          <strong>Hasta:</strong> Ahmet Yılmaz (74) | <strong>İstasyon:</strong> AİİT-01
+        </p>
+      </div>
+      <a href="yeni-ilac.html" class="btn-birincil">+ Yeni İlaç Ekle</a>
+    </section>
+
+    <hr class="altin-ayirici">
+    <!-- Günlük İlaç Uyum Özeti Kartları -->
+    <section class="bolum">
+      <h2 class="bolum-baslik">BUGÜNKÜ İLAÇ UYUM ÖZETİ</h2>
+
+      <div class="kart-izgara">
+        <!-- Kart 1: Sabah -->
+        <article class="ilac-kart kart-alindi">
+          <div class="kart-ust">
+            <span class="vakit">SABAH (09:00)</span>
+            <span class="rozet rozet-alindi">✔ ALINDI (09:04)</span>
+          </div>
+          <h3 class="bolme-baslik">Bölme 1: Tansiyon</h3>
+          <p class="ilac-detay">Coraspin 100mg (Tok)</p>
+          <p class="kart-alt-bilgi">
+            <strong>Ağırlık:</strong> 142,0 g &rarr; 140,0 g
+          </p>
+        </article>
+
+        <!-- Kart 2: Öğle -->
+        <article class="ilac-kart kart-bekleniyor">
+          <div class="kart-ust">
+            <span class="vakit">ÖĞLE (13:30)</span>
+            <span class="rozet rozet-bekleniyor">⏳ BEKLENİYOR</span>
+          </div>
+          <h3 class="bolme-baslik">Bölme 2: Vitamin D</h3>
+          <p class="ilac-detay">D-Vitamini 1000 IU (Tok)</p>
+          <p class="kart-alt-bilgi">Hatırlatma Bekleniyor</p>
+        </article>
+
+        <!-- Kart 3: Akşam -->
+        <article class="ilac-kart kart-planli">
+          <div class="kart-ust">
+            <span class="vakit">AKŞAM (21:00)</span>
+            <span class="rozet rozet-planli">📅 PLANLI</span>
+          </div>
+          <h3 class="bolme-baslik">Bölme 3: Kalp</h3>
+          <p class="ilac-detay">Beloc Zok 50mg (Aç)</p>
+          <p class="kart-alt-bilgi">
+            <strong>Planlı Saat:</strong> 21:00
+          </p>
+        </article>
+      </div>
+    </section>
+    <!-- Sensör Ağırlık Değişim Kayıtları Tablosu -->
+    <section class="bolum">
+      <h2 class="bolum-baslik">SENSÖR AĞIRLIK DEĞİŞİM KAYITLARI VE SON HAREKETLER</h2>
+
+      <div class="tablo-sarici">
+        <table class="kayit-tablosu">
+          <thead>
+            <tr>
+              <th>Zaman</th>
+              <th>Bölme / İlaç</th>
+              <th>Sensör Ölçümü</th>
+              <th>Fark</th>
+              <th>Sistem Kaydı</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Bugün 09:04</td>
+              <td>Bölme 1 (Tansiyon)</td>
+              <td>142,0 g &rarr; 0,0 g &rarr; 140,0 g</td>
+              <td class="fark-negatif">-2,0 g</td>
+              <td><span class="durum-metin durum-basarili">✔ ALINDI (Sensör + Onay)</span></td>
+            </tr>
+            <tr>
+              <td>Bugün 09:00</td>
+              <td>Bölme 1 (Tansiyon)</td>
+              <td>142,0 g (Sabit)</td>
+              <td>0,0 g</td>
+              <td><span class="durum-metin durum-uyari">🔔 SESLİ HATIRLATMA AKTİF</span></td>
+            </tr>
+            <tr>
+              <td>Dün 21:05</td>
+              <td>Bölme 3 (Kalp)</td>
+              <td>118,5 g &rarr; 0,0 g &rarr; 116,8 g</td>
+              <td class="fark-negatif">-1,7 g</td>
+              <td><span class="durum-metin durum-basarili">✔ ZAMANINDA ALINDI</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="etik-bilgi">
+        <strong>Bilgilendirme:</strong> Ağırlık değişimi sensör tarafından kaydedilen dolaylı bir göstergedir; hasta beyanı ile birlikte değerlendirilir ve kesin tıbbi doğrulama yerine geçmez.
+      </p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</body>
+</html>
