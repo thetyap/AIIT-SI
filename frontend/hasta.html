@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AİİT-Sİ | Hasta İstasyonu Ekranı</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="hasta-govde">
+  <!-- Üst Bilgi Çubuğu -->
+  <header class="ust-cubuk">
+    <div class="kapsayici ust-cubuk-icerik">
+      <div>
+        <span class="marka-kod">AİİT-Sİ | HASTA İSTASYONU</span>
+        <span class="marka-alt">İstasyon: AİİT-01 • Hasta: Ahmet Yılmaz</span>
+      </div>
+      <a href="index.html" class="btn-geri">&larr; Hasta Yakını Paneli</a>
+    </div>
+  </header>
+
+  <!-- Ana Hasta Ekranı -->
+  <main class="kapsayici hasta-ana">
+    <!-- Canlı Büyük Saat ve Tarih -->
+    <section class="saat-kutusu" aria-label="Güncel Saat ve Tarih">
+      <div id="canli-saat" class="dev-saat">--:--:--</div>
+      <div id="canli-tarih" class="tarih-yazi">Yükleniyor...</div>
+    </section>
+
+    <!-- Aktif İlaç Hatırlatma Kartı -->
+    <section id="aktif-hatirlatma" class="hasta-kart" aria-live="polite">
+      <div class="led-gosterge">
+        <span id="led-isik" class="led-nokta led-yesil" aria-hidden="true"></span>
+        <span id="led-metin" class="led-yazi">YEŞİL LED AKTİF • BÖLME 2</span>
+      </div>
+
+      <h1 id="hatirlatma-baslik" class="hasta-baslik">İlaç Saatiniz Geldi</h1>
+      <p id="hatirlatma-metin" class="hasta-mesaj">
+        Öğle ilacınız: <strong>D-Vitamini 1000 IU</strong> (1 adet, <strong>Tok karnına</strong>).
+      </p>
+
+      <!-- Sesli Anons Butonu -->
+      <button type="button" id="btn-sesli-oku" class="btn-ses">
+        🔊 Sesli Hatırlatmayı Dinle
+      </button>
+
+      <!-- Dev Onay ve Erteleme Butonları (En fazla 3 etkileşim kuralı) -->
+      <div class="hasta-aksiyonlar">
+        <button type="button" id="btn-ilaci-aldim" class="btn-dev btn-dev-aldim">
+          ✔ İLACI ALDIM
+        </button>
+        <button type="button" id="btn-ertele" class="btn-dev btn-dev-ertele">
+          ⏰ 15 DK ERTELE
+        </button>
+      </div>
+
+      <!-- Geri Bildirim Alanı -->
+      <div id="hasta-durum-mesaj" class="hasta-durum-mesaj" role="status" aria-live="assertive"></div>
+    </section>
+
+    <p class="etik-bilgi">
+      <strong>Not:</strong> "İlacı Aldım" düğmesine bastığınızda onay beyanınız hasta yakını paneline anında iletilir; sensör ağırlık ölçümünden ayrı olarak kaydedilir.
+    </p>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
