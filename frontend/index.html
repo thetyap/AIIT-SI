@@ -14,9 +14,15 @@
         <span class="marka-kod">AİİT-Sİ</span>
         <span class="marka-alt">Akıllı İlaç Takip ve Sesli Hatırlatma İstasyonu</span>
       </div>
-      <div class="baglanti-durumu">
-        <span class="durum-nokta"></span>
-        <span>ESP32: <strong>Bağlı</strong></span>
+      <div class="ust-durumlar">
+        <div class="baglanti-durumu">
+          <span class="durum-nokta"></span>
+          <span>ESP32: <strong>Bağlı</strong></span>
+        </div>
+        <div class="baglanti-durumu" id="api-durum-rozet">
+          <span class="durum-nokta durum-nokta-demo"></span>
+          <span>API: <strong id="api-durum-metin">Demo Modu</strong></span>
+        </div>
       </div>
     </div>
   </header>
@@ -30,18 +36,45 @@
           <strong>Hasta:</strong> Ahmet Yılmaz (74) | <strong>İstasyon:</strong> AİİT-01
         </p>
       </div>
-      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-        <a href="hasta.html" class="btn-birincil" style="background-color: #003366;">🔊 Hasta İstasyonu</a>
+      <div class="panel-butonlar">
+        <a href="hasta.html" class="btn-birincil btn-lacivert">🔊 Hasta İstasyonu</a>
         <a href="yeni-ilac.html" class="btn-birincil">+ Yeni İlaç Ekle</a>
       </div>
     </section>
 
     <hr class="altin-ayirici">
+
+    <!-- 30 Dakika Aşıldığında Görünen Kırmızı Acil Uyarı Banner'ı (FR-04) -->
+    <section id="acil-uyari-banner" class="acil-uyari-kutu" role="alert" aria-live="assertive" hidden>
+      <div class="acil-uyari-icerik">
+        <h2 class="acil-uyari-baslik">🚨 ACİL UYARI: İLAÇ DOZU KAÇIRILDI (+30 DK)</h2>
+        <p id="acil-uyari-metin" class="acil-uyari-metin">
+          <strong>Bölme 2 (D-Vitamini 1000 IU)</strong> için planlanan 13:30 hatırlatmasının üzerinden 30 dakika geçti; sensör ağırlık değişimi ve hasta onayı alınamadı.
+        </p>
+      </div>
+      <button type="button" id="btn-uyari-kapat" class="btn-uyari-kapat">Uyarıyı Okudum</button>
+    </section>
+
+    <!-- Sunum / Test Kontrol Çubuğu -->
+    <section class="demo-cubuk" aria-label="Sunum ve Durum Test Kontrolleri">
+      <span class="demo-etiket">🧪 Sunum Test Kontrolleri:</span>
+      <button type="button" id="btn-gecikme-test" class="btn-demo btn-demo-kirmizi">🚨 30 Dk Gecikme Simüle Et</button>
+      <button type="button" id="btn-bos-durum" class="btn-demo">📭 Boş Durumu Göster</button>
+      <button type="button" id="btn-demo-sifirla" class="btn-demo">↺ Demoyu Sıfırla</button>
+    </section>
+
     <!-- Günlük İlaç Uyum Özeti Kartları -->
     <section class="bolum">
       <h2 class="bolum-baslik">BUGÜNKÜ İLAÇ UYUM ÖZETİ</h2>
 
-      <div class="kart-izgara">
+      <!-- Kayıt Yokken Görünen Boş Durum Kutusu -->
+      <div id="bos-durum-kutu" class="bos-durum-kutu" hidden>
+        <h3>📭 Henüz Tanımlı İlaç Planı Bulunmuyor</h3>
+        <p>İstasyon için henüz aktif bir hatırlatma eklenmemiş. Sağ üstteki <strong>+ Yeni İlaç Ekle</strong> butonundan ilk ilaç planını oluşturabilirsiniz.</p>
+        <a href="yeni-ilac.html" class="btn-birincil">+ İlk İlacı Tanımla</a>
+      </div>
+
+      <div class="kart-izgara" id="kart-izgara">
         <!-- Kart 1: Sabah -->
         <article class="ilac-kart kart-alindi">
           <div class="kart-ust">
@@ -51,12 +84,12 @@
           <h3 class="bolme-baslik">Bölme 1: Tansiyon</h3>
           <p class="ilac-detay">Coraspin 100mg (Tok)</p>
           <p class="kart-alt-bilgi">
-            <strong>Ağırlık:</strong> 142,0 g &rarr; 140,0 g
+            <strong>Sensör:</strong> 142,0 g &rarr; 140,0 g • <strong>Onay:</strong> Var
           </p>
         </article>
 
         <!-- Kart 2: Öğle -->
-        <article class="ilac-kart kart-bekleniyor">
+        <article class="ilac-kart kart-bekleniyor" id="kart-ogle">
           <div class="kart-ust">
             <span class="vakit">ÖĞLE (13:30)</span>
             <span class="rozet rozet-bekleniyor">⏳ BEKLENİYOR</span>
@@ -80,8 +113,9 @@
         </article>
       </div>
     </section>
+
     <!-- Sensör Ağırlık Değişim Kayıtları Tablosu -->
-    <section class="bolum">
+    <section class="bolum" id="tablo-bolumu">
       <h2 class="bolum-baslik">SENSÖR AĞIRLIK DEĞİŞİM KAYITLARI VE SON HAREKETLER</h2>
 
       <div class="tablo-sarici">
@@ -92,7 +126,7 @@
               <th>Bölme / İlaç</th>
               <th>Sensör Ölçümü</th>
               <th>Fark</th>
-              <th>Sistem Kaydı</th>
+              <th>Durum ve Kaynak</th>
             </tr>
           </thead>
           <tbody>
@@ -101,7 +135,7 @@
               <td>Bölme 1 (Tansiyon)</td>
               <td>142,0 g &rarr; 0,0 g &rarr; 140,0 g</td>
               <td class="fark-negatif">-2,0 g</td>
-              <td><span class="durum-metin durum-basarili">✔ ALINDI (Sensör + Onay)</span></td>
+              <td><span class="durum-metin durum-basarili">✔ ALINDI (Sensör + Hasta Onayı)</span></td>
             </tr>
             <tr>
               <td>Bugün 09:00</td>
@@ -115,7 +149,7 @@
               <td>Bölme 3 (Kalp)</td>
               <td>118,5 g &rarr; 0,0 g &rarr; 116,8 g</td>
               <td class="fark-negatif">-1,7 g</td>
-              <td><span class="durum-metin durum-basarili">✔ ZAMANINDA ALINDI</span></td>
+              <td><span class="durum-metin durum-basarili">✔ ZAMANINDA ALINDI (Sensör)</span></td>
             </tr>
           </tbody>
         </table>
@@ -126,7 +160,7 @@
       </p>
     </section>
   </main>
+
   <script src="app.js"></script>
-</body>
 </body>
 </html>

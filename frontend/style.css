@@ -700,3 +700,166 @@ h1 {
   border-color: #B91C1C !important;
   background-color: #FEF2F2 !important;
 }
+/* 8. Adım: Acil Uyarı (+30 Dk), Demo Test Çubuğu ve Boş Durum Stilleri (index.html) */
+.ust-durumlar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.durum-nokta-demo {
+  background-color: #FACC15;
+}
+
+.durum-nokta-canli {
+  background-color: #4ADE80;
+}
+
+.panel-butonlar {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn-lacivert {
+  background-color: var(--lacivert-ana);
+}
+
+.btn-lacivert:hover {
+  background-color: #002244;
+}
+
+/* Kırmızı Acil Uyarı Banner'ı */
+.acil-uyari-kutu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background-color: #FEF2F2;
+  border: 3px solid #B91C1C;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.acil-uyari-icerik {
+  flex: 1 1 320px;
+}
+
+.acil-uyari-baslik {
+  margin: 0 0 0.35rem 0;
+  font-size: 1.2rem;
+  color: #991B1B;
+}
+
+.acil-uyari-metin {
+  margin: 0;
+  color: #7F1D1D;
+  font-size: 1rem;
+}
+
+.btn-uyari-kapat {
+  min-height: 46px;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  background-color: #B91C1C;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-uyari-kapat:hover {
+  background-color: #991B1B;
+}
+
+/* Kaçırıldı Kart Durumu */
+.kart-kacirildi {
+  background-color: #FEF2F2;
+  border-color: #B91C1C;
+}
+
+.kart-kacirildi .vakit,
+.kart-kacirildi .kart-alt-bilgi {
+  color: #7F1D1D;
+}
+
+.rozet-kacirildi {
+  background-color: #B91C1C;
+}
+
+/* Sunum / Test Kontrol Çubuğu */
+.demo-cubuk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  background-color: #EEF2F6;
+  border: 2px solid #CBD5E1;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.demo-etiket {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--lacivert-ana);
+  margin-right: 0.25rem;
+}
+
+.btn-demo {
+  min-height: 40px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--lacivert-ana);
+  background-color: #FFFFFF;
+  border: 2px solid #94A3B8;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-demo:hover {
+  background-color: #F8FAFC;
+}
+
+.btn-demo-kirmizi {
+  color: #991B1B;
+  border-color: #B91C1C;
+  background-color: #FEF2F2;
+}
+
+.btn-demo-kirmizi:hover {
+  background-color: #FEE2E2;
+}
+
+/* Boş Kayıt Durumu */
+.bos-durum-kutu {
+  text-align: center;
+  background-color: #FFFFFF;
+  border: 2px dashed #94A3B8;
+  border-radius: 12px;
+  padding: 2.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.bos-durum-kutu h3 {
+  margin: 0 0 0.5rem 0;
+  color: var(--lacivert-ana);
+  font-size: 1.25rem;
+}
+
+.bos-durum-kutu p {
+  margin: 0 0 1.25rem 0;
+  color: var(--metin-ikincil);
+}
+
+.durum-hata {
+  color: #991B1B;
+}
+[hidden] {
+  display: none !important;
+}

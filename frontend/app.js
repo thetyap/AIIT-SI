@@ -3,6 +3,51 @@ document.addEventListener("DOMContentLoaded", function () {
   const OLAY_ANAHTARI = "aiit_si_hasta_olaylari";
 
   // =========================================================================
+  // 0. FASTAPI BACKEND BAĞLANTI TASLAĞI (Talha'nın sunucusu hazır olunca)
+  // =========================================================================
+  const API_BASE_URL = "http://127.0.0.1:8000/api";
+
+  async function apiBaglantisiniKontrolEt() {
+    const apiMetin = document.getElementById("api-durum-metin");
+    const apiRozet = document.getElementById("api-durum-rozet");
+    if (!apiMetin || !apiRozet) return;
+
+    const nokta = apiRozet.querySelector(".durum-nokta");
+
+    try {
+      const yanit = await fetch(API_BASE_URL + "/health", {
+        method: "GET",
+        signal: AbortSignal.timeout ? AbortSignal.timeout(1500) : undefined
+      });
+
+      if (yanit.ok) {
+        apiMetin.textContent = "Bağlı (FastAPI)";
+        if (nokta) {
+          nokta.classList.remove("durum-nokta-demo");
+          nokta.classList.add("durum-nokta-canli");
+        }
+      }
+    } catch (hata) {
+      // Backend henüz çalışmıyorsa sessizce Demo Modunda kalır
+      apiMetin.textContent = "Demo Modu";
+    }
+  }
+
+  async function apiyeVeriGonder(ucNokta, veri) {
+    try {
+      await fetch(API_BASE_URL + ucNokta, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(veri)
+      });
+    } catch (hata) {
+      // Demo modunda sunucu kapalıyken akışı kesme
+    }
+  }
+
+  apiBaglantisiniKontrolEt();
+
+  // =========================================================================
   // 1. YENİ İLAÇ EKLEME SAYFASI (yeni-ilac.html) — OCR TASLAK & İNSAN ONAYI
   // =========================================================================
   const ilacFormu = document.querySelector(".form-karti");
@@ -16,7 +61,6 @@ document.addEventListener("DOMContentLoaded", function () {
     mesajKutusu.style.fontWeight = "700";
     ilacFormu.appendChild(mesajKutusu);
 
-    // OCR Demo Elemanları
     const ocrDosyaGirdi = document.getElementById("ocr-dosya");
     const btnOcrTara = document.getElementById("btn-ocr-tara");
     const ocrSonucKutusu = document.getElementById("ocr-sonuc-kutusu");
@@ -31,7 +75,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let sonOcrTaslak = "";
 
-    // OCR Demo Taraması (Otomatik kaydetmez, yalnızca taslak üretir — FR-05)
     if (btnOcrTara && ocrSonucKutusu) {
       const ornekTaslaklar = [
         { ad: "Beloc Zok 50 mg", guven: "%94" },
@@ -55,7 +98,6 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
 
-    // Taslağı İlaç Adı Alanına Aktar (İnsan onayını sıfırlar ki kullanıcı tekrar kontrol etsin)
     if (btnTaslakAktar && ilacAdiGirdi) {
       btnTaslakAktar.addEventListener("click", function () {
         if (!sonOcrTaslak) return;
@@ -78,7 +120,6 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
 
-    // Sensör Darasını Sıfırla butonu
     if (daraButonu) {
       daraButonu.addEventListener("click", function () {
         mesajKutusu.style.padding = "0.85rem 1rem";
@@ -90,15 +131,8 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
 
-    // Alan bazlı hata temizleme yardımcı fonksiyonu
     function hatalariTemizle() {
-      const hataAlanlari = [
-        "hata-ilac-adi",
-        "hata-saat",
-        "hata-sesli-metin",
-        "hata-insan-onayi"
-      ];
-      hataAlanlari.forEach(function (id) {
+      ["hata-ilac-adi", "hata-saat", "hata-sesli-metin", "hata-insan-onayi"].forEach(function (id) {
         const el = document.getElementById(id);
         if (el) el.textContent = "";
       });
@@ -107,7 +141,6 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
 
-    // Form gönderme ve doğrulama
     ilacFormu.addEventListener("submit", function (olay) {
       olay.preventDefault();
       hatalariTemizle();
@@ -182,12 +215,16 @@ document.addEventListener("DOMContentLoaded", function () {
         saat: saat,
         vakit: vakit,
         durum: durumMetni,
+        sesliMetin: sesliMetin,
         insanOnayi: true
       };
 
       const mevcutListe = JSON.parse(localStorage.getItem(DEPO_ANAHTARI) || "[]");
       mevcutListe.push(yeniKayit);
       localStorage.setItem(DEPO_ANAHTARI, JSON.stringify(mevcutListe));
+
+      // FastAPI hazırsa sunucuya da gönder
+      apiyeVeriGonder("/ilaclar", yeniKayit);
 
       mesajKutusu.style.padding = "0.85rem 1rem";
       mesajKutusu.style.borderRadius = "8px";
@@ -262,14 +299,19 @@ document.addEventListener("DOMContentLoaded", function () {
         minute: "2-digit"
       });
 
-      const olaylar = JSON.parse(localStorage.getItem(OLAY_ANAHTARI) || "[]");
-      olaylar.push({
+      const yeniOlay = {
         zaman: "Bugün " + saatStr,
         bolme: "Bölme 2 (Vitamin D)",
         beyan: beyan,
         kaynak: "user"
-      });
+      };
+
+      const olaylar = JSON.parse(localStorage.getItem(OLAY_ANAHTARI) || "[]");
+      olaylar.push(yeniOlay);
       localStorage.setItem(OLAY_ANAHTARI, JSON.stringify(olaylar));
+
+      // FastAPI hazırsa sunucuya da gönder
+      apiyeVeriGonder("/alim-kayitlari", yeniOlay);
     }
 
     if (aldimButonu) {
@@ -309,12 +351,13 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // =========================================================================
-  // 3. ANA KONTROL PANELİ (index.html)
+  // 3. ANA KONTROL PANELİ (index.html) — ACİL UYARI & BOŞ DURUM
   // =========================================================================
   const kartIzgara = document.querySelector(".kart-izgara");
   const tabloGovde = document.querySelector(".kayit-tablosu tbody");
 
   if (kartIzgara && tabloGovde) {
+    // A) Yeni eklenen ilaçları göster
     const kayitliIlaclar = JSON.parse(localStorage.getItem(DEPO_ANAHTARI) || "[]");
 
     kayitliIlaclar.forEach(function (item) {
@@ -379,8 +422,9 @@ document.addEventListener("DOMContentLoaded", function () {
       tabloGovde.insertBefore(satir, tabloGovde.firstChild);
     });
 
+    // B) Hasta istasyonundan gelen olayları göster
     const hastaOlaylari = JSON.parse(localStorage.getItem(OLAY_ANAHTARI) || "[]");
-    const ogleKart = document.querySelector(".kart-bekleniyor");
+    const ogleKart = document.getElementById("kart-ogle");
 
     hastaOlaylari.forEach(function (olay) {
       const satir = document.createElement("tr");
@@ -410,7 +454,7 @@ document.addEventListener("DOMContentLoaded", function () {
       tabloGovde.insertBefore(satir, tabloGovde.firstChild);
 
       if (alindiMi && ogleKart) {
-        ogleKart.classList.remove("kart-bekleniyor");
+        ogleKart.classList.remove("kart-bekleniyor", "kart-kacirildi");
         ogleKart.classList.add("kart-alindi");
         const rozet = ogleKart.querySelector(".rozet");
         if (rozet) {
@@ -423,5 +467,104 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       }
     });
+
+    // C) Sunum / Test Kontrolleri: 30 Dk Gecikme, Boş Durum ve Sıfırlama
+    const acilBanner = document.getElementById("acil-uyari-banner");
+    const btnUyariKapat = document.getElementById("btn-uyari-kapat");
+    const btnGecikmeTest = document.getElementById("btn-gecikme-test");
+    const btnBosDurum = document.getElementById("btn-bos-durum");
+    const btnDemoSifirla = document.getElementById("btn-demo-sifirla");
+    const bosDurumKutu = document.getElementById("bos-durum-kutu");
+    const tabloBolumu = document.getElementById("tablo-bolumu");
+
+    let gecikmeEklendiMi = false;
+
+    if (btnGecikmeTest && acilBanner) {
+      btnGecikmeTest.addEventListener("click", function () {
+        // Boş durum açıksa önce normal görünüme dön
+        if (bosDurumKutu) bosDurumKutu.hidden = true;
+        kartIzgara.hidden = false;
+        if (tabloBolumu) tabloBolumu.hidden = false;
+
+        acilBanner.hidden = false;
+
+        if (ogleKart) {
+          ogleKart.classList.remove("kart-bekleniyor", "kart-alindi");
+          ogleKart.classList.add("kart-kacirildi");
+          const rozet = ogleKart.querySelector(".rozet");
+          if (rozet) {
+            rozet.className = "rozet rozet-kacirildi";
+            rozet.textContent = "🚨 KAÇIRILDI (+30 DK)";
+          }
+          const alt = ogleKart.querySelector(".kart-alt-bilgi");
+          if (alt) {
+            alt.innerHTML = "<strong>Sensör:</strong> Değişim yok • <strong>Onay:</strong> Alınmadı";
+          }
+        }
+
+        if (!gecikmeEklendiMi) {
+          gecikmeEklendiMi = true;
+          const satir = document.createElement("tr");
+          const simdiSaat = new Date().toLocaleTimeString("tr-TR", {
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+          const hucreler = [
+            "Bugün " + simdiSaat,
+            "Bölme 2 (Vitamin D)",
+            "95,0 g (Sabit — Değişim Yok)",
+            "0,0 g",
+            "🚨 KAÇIRILDI (+30 DK • Sistem Uyarısı)"
+          ];
+
+          hucreler.forEach(function (metin, indeks) {
+            const td = document.createElement("td");
+            if (indeks === 4) {
+              const span = document.createElement("span");
+              span.className = "durum-metin durum-hata";
+              span.textContent = metin;
+              td.appendChild(span);
+            } else {
+              td.textContent = metin;
+            }
+            satir.appendChild(td);
+          });
+
+          tabloGovde.insertBefore(satir, tabloGovde.firstChild);
+        }
+      });
+    }
+
+    if (btnUyariKapat && acilBanner) {
+      btnUyariKapat.addEventListener("click", function () {
+        acilBanner.hidden = true;
+      });
+    }
+
+    if (btnBosDurum && bosDurumKutu) {
+      btnBosDurum.addEventListener("click", function () {
+        const bosAcikMi = !bosDurumKutu.hidden;
+        if (bosAcikMi) {
+          bosDurumKutu.hidden = true;
+          kartIzgara.hidden = false;
+          if (tabloBolumu) tabloBolumu.hidden = false;
+          btnBosDurum.textContent = "📭 Boş Durumu Göster";
+        } else {
+          bosDurumKutu.hidden = false;
+          kartIzgara.hidden = true;
+          if (tabloBolumu) tabloBolumu.hidden = true;
+          if (acilBanner) acilBanner.hidden = true;
+          btnBosDurum.textContent = "📋 Kartları Geri Göster";
+        }
+      });
+    }
+
+    if (btnDemoSifirla) {
+      btnDemoSifirla.addEventListener("click", function () {
+        localStorage.removeItem(DEPO_ANAHTARI);
+        localStorage.removeItem(OLAY_ANAHTARI);
+        window.location.reload();
+      });
+    }
   }
 });
